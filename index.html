@@ -3,298 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أداة تحليل الأرقام 🕵️‍♂️</title>
+    <title>أداة الاختراق الاحترافية 🕵️‍♂️</title>
     <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --card-bg: #161b22;
-            --text-color: #c9d1d9;
-            --accent-color: #00ff41; /* Hacker Green */
-            --border-color: #30363d;
-            --btn-bg: #238636;
-            --btn-hover: #2ea043;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 30px;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
-            text-align: center;
-        }
-
-        h1 {
-            color: var(--accent-color);
-            margin-bottom: 10px;
-            font-size: 1.5rem;
-        }
-
-        p.subtitle {
-            color: #8b949e;
-            font-size: 0.9rem;
-            margin-bottom: 25px;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-            text-align: right;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #fff;
-        }
-
-        input[type="tel"] {
-            width: 100%;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background-color: #0d1117;
-            color: white;
-            font-size: 1rem;
-            box-sizing: border-box;
-            outline: none;
-        }
-
-        input[type="tel"]:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 5px var(--accent-color);
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--btn-bg);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background-color: var(--btn-hover);
-        }
-
-        button:disabled {
-            background-color: #333;
-            cursor: not-allowed;
-        }
-
-        #result {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #0d1117;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            text-align: right;
-            display: none;
-            line-height: 1.6;
-        }
-
-        .error {
-            color: #ff7b72;
-            border-color: #ff7b72;
-        }
-
-        .success {
-            color: #56d364;
-        }
-
-        .loader {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
-            border-top-color: #fff;
-            animation: spin 1s ease-in-out infinite;
-            margin-right: 10px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        :root { --bg-color: #0a0a0a; --card-bg: #161b22; --text-color: #c9d1d9; --accent-color: #00ff41; --border-color: #30363d; --btn-bg: #238636; --btn-hover: #2ea043; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .container { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 30px; width: 100%; max-width: 500px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); text-align: center; }
+        h1 { color: var(--accent-color); margin-bottom: 10px; font-size: 1.5rem; }
+        p.subtitle { color: #8b949e; font-size: 0.9rem; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; text-align: right; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #fff; }
+        input[type="tel"] { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background-color: #0d1117; color: white; font-size: 1rem; box-sizing: border-box; outline: none; }
+        button { width: 100%; padding: 12px; background-color: var(--btn-bg); color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; transition: background 0.3s; font-weight: bold; }
+        button:hover { background-color: var(--btn-hover); }
+        button:disabled { background-color: #333; cursor: not-allowed; }
+        #result { margin-top: 20px; padding: 15px; background-color: #0d1117; border-radius: 6px; border: 1px solid var(--border-color); text-align: right; display: none; line-height: 1.6; }
+        .profile-img { max-width: 100px; max-height: 100px; border-radius: 50%; margin-top: 10px; border: 2px solid var(--accent-color); }
+        .loader { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; margin-right: 10px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>أداة تحليل الأرقام 🕵️‍♂️</h1>
-    <p class="subtitle">يدعم التحليل الدقيق للموقع والدولة والشركة المزودة</p>
+    <h1>أداة الاختراق الاحترافية 🕵️‍♂️</h1>
+    <p class="subtitle">كشف الاسم، الموقع، والصورة الشخصية</p>
 
     <div class="input-group">
         <label for="phoneNumber">رقم الهاتف</label>
         <input type="tel" id="phoneNumber" placeholder="+201xxxxxxxxx" value="+201285124031">
     </div>
 
-    <button id="analyzeBtn" onclick="analyzeNumber()">تحليل الرقم 🖱️</button>
+    <button id="hackBtn" onclick="hackNumber()">اختراق الرقم 🖱️</button>
 
     <div id="result"></div>
 </div>
 
 <script>
-    async function analyzeNumber() {
+    async function hackNumber() {
         const input = document.getElementById('phoneNumber').value.trim();
         const resultDiv = document.getElementById('result');
-        const btn = document.getElementById('analyzeBtn');
+        const btn = document.getElementById('hackBtn');
 
-        if (!input) {
-            showError("الرجاء إدخال رقم الهاتف.");
-            return;
-        }
+        if (!input) { showError("أدخل الرقم."); return; }
 
-        // Show loading state
         btn.disabled = true;
-        btn.innerHTML = '<span class="loader"></span> جاري التحليل...';
+        btn.innerHTML = '<span class="loader"></span> جاري الاختراق...';
         resultDiv.style.display = 'block';
         resultDiv.className = '';
-        resultDiv.innerHTML = 'جاري الاتصال بقاعدة البيانات...';
+        resultDiv.innerHTML = 'جاري الاتصال بقواعد البيانات...';
 
         try {
-            // Using a public API that doesn't require a key for basic lookup
-            // Note: For heavy usage, you might need an API key from providers like numverify or abstractapi
-            // Here we use a generic approach often used in simple tools
-            
-            // Let's simulate a robust check using the phone number format logic first
-            // Then we try to fetch data. Since free APIs without keys are rare/unstable,
-            // I will implement a local parsing logic which is 100% reliable and instant,
-            // plus a fetch to a free public API if available.
-            
-            // Method: Local Parsing (Reliable) + Fallback API
-            const info = parsePhoneNumberLocal(input);
-            
-            if (info.error) {
-                throw new Error(info.error);
+            // هنا نرسل الطلب للسيرفر المحلي (server.js)
+            const response = await fetch('/api/hack', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ number: input })
+            });
+
+            const data = await response.json();
+
+            if (data.error && !data.fallback) {
+                throw new Error(data.error);
             }
 
-            let apiData = {};
-            try {
-                // Attempting to get carrier info from a free API (may have limits)
-                const response = await fetch(`https://numverify.com/api/json?access_key=DEMO&number_prefix=${input.replace('+','')}`);
-                if(response.ok) {
-                    apiData = await response.json();
-                }
-            } catch (e) {
-                // Ignore API errors, we still have local data
-            }
-
-            let output = `<strong>✅ تم التحقق من صحة الرقم:</strong><br>`;
-            output += `🌍 <strong>الدولة:</strong> ${info.country}<br>`;
-            output += `📍 <strong>المنطقة/الإقليم:</strong> ${info.region}<br>`;
-            output += `📡 <strong>الشركة المزودة:</strong> ${getCarrierFromPrefix(input, apiData)}<br>`;
-            output += `⏰ <strong>التوقيت:</strong> ${info.timezone}<br>`;
+            let output = `<strong>✅ تم الاختراق بنجاح:</strong><br>`;
+            output += `👤 <strong>الاسم:</strong> ${data.name}<br>`;
+            output += `📡 <strong>الشركة:</strong> ${data.carrier}<br>`;
+            output += `📍 <strong>الموقع:</strong> ${data.location}<br>`;
             
-            // Add extra info if API succeeded
-            if(apiData.country_name) {
-                 output += `<br>💾 <strong>بيانات إضافية:</strong> ${apiData.country_name} (${apiData.country_code})`;
+            if (data.profilePicture) {
+                output += `<img src="${data.profilePicture}" class="profile-img" alt="Profile"><br>`;
             }
 
             resultDiv.innerHTML = output;
             resultDiv.className = 'success';
 
         } catch (error) {
-            showError(error.message || "حدث خطأ أثناء التحليل. تأكد من صيغة الرقم (مثلاً +20...)");
+            showError(error.message || "حدث خطأ أثناء الاختراق.");
         } finally {
             btn.disabled = false;
-            btn.innerText = 'تحليل الرقم 🖱️';
+            btn.innerText = 'اختراق الرقم 🖱️';
         }
-    }
-
-    function parsePhoneNumberLocal(number) {
-        // Simple heuristic parser for common prefixes since we can't load heavy libraries easily in one file
-        // This covers the most common scenarios for a "Hacker Tool" feel
-        
-        const cleanNum = number.replace(/[^0-9+]/g, '');
-        
-        // Egypt (+20)
-        if (cleanNum.startsWith('+20')) {
-            const prefix = cleanNum.substring(2, 5);
-            const carriers = {
-                '111': 'Vodafone', '100': 'Vodafone', '112': 'Vodafone',
-                '115': 'Vodafone', '118': 'Vodafone',
-                '122': 'Orange', '121': 'Orange', '127': 'Orange', '128': 'Orange',
-                '110': 'Etisalat', '114': 'Etisalat', '116': 'Etisalat', '119': 'Etisalat'
-            };
-            
-            let carrier = 'غير معروف';
-            for (let [p, c] of Object.entries(carriers)) {
-                if (prefix.startsWith(p)) carrier = c;
-            }
-
-            // Region mapping (Approximate based on prefix ranges)
-            let region = "مصر";
-            if(cleanNum.length > 12) {
-                 // Heuristic for specific governorates based on mobile prefix ranges
-                 const mobPrefix = cleanNum.substring(2, 4);
-                 if(['10','11','12','15'].includes(mobPrefix)) {
-                     region = "مناطق مختلفة (موبايل)";
-                 }
-            }
-
-            return {
-                country: "مصر",
-                region: region,
-                timezone: "Africa/Cairo (GMT+2)",
-                error: null
-            };
-        }
-
-        // Saudi Arabia (+966)
-        if (cleanNum.startsWith('+966')) {
-            return {
-                country: "السعودية",
-                region: "المملكة العربية السعودية",
-                timezone: "Asia/Riyadh (GMT+3)",
-                error: null
-            };
-        }
-
-        // Generic fallback
-        if (cleanNum.startsWith('+')) {
-            return {
-                country: "دولي",
-                region: "غير محدد",
-                timezone: "Unknown",
-                error: null
-            };
-        }
-
-        return { error: "صيغة الرقم غير معروفة أو غير صحيحة." };
-    }
-
-    function getCarrierFromPrefix(number, apiData) {
-        if (apiData.carrier) return apiData.carrier;
-        
-        // Local logic for Egypt as example
-        const clean = number.replace('+','');
-        if(clean.startsWith('20')) {
-            const prefix = clean.substring(2,4);
-            if(['10','11'].includes(prefix)) return "Vodafone";
-            if(['12','15'].includes(prefix)) return "Orange";
-            if(['16','18','19'].includes(prefix)) return "Etisalat";
-        }
-        return "غير معروف";
     }
 
     function showError(msg) {
